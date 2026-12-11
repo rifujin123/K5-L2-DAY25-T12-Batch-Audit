@@ -13,7 +13,9 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | --- | --- | --- | --- |
 | 2A202603056  | Nguyễn Viết Quang | `P1` | Giữ task CVAT `lo1`, `lo2`. Viết `src/batch_checks.py`, chạy báo cáo cho 6 lô trước và sau sửa, ghi trường hợp script cảnh báo nhầm hoặc bỏ sót vào `script_note.md`. |
 | 2A202603024  | Lê Tuấn Khôi | `P2` | Giữ task CVAT `lo3`, `lo4`. Đo công sửa trên frame Day 24 và viết `prelabel_report.md`. Tổng hợp `audit_log.csv`, `fix_log.csv`, `model_defect_report.md` và ít nhất 3 phiếu lỗi. |
-|   | Nguyễn Trường Giang | `P3` | Giữ task CVAT `lo5`, `lo6`. Chia 40 lượt soi và push `audit_plan.md` trước 15:00. Điều phối QC, chốt quyết định cho 6 lô và phụ trách tag `lock-d25` lúc 17:25, `submit-d25` sau phản biện. |
+| 2A202603073 | Nguyễn Trường Giang | `P3` | Giữ task CVAT `lo5`, `lo6`. Chia 40 lượt soi và push `audit_plan.md` trước 15:00. Điều phối QC, chốt quyết định cho 6 lô và phụ trách tag `lock-d25` lúc 17:25, `submit-d25` sau phản biện. |
+
+MSSV của P3 được đối chiếu theo nhánh `2A202603073` và commit `84a4d68` do Giang đưa lên.
 
 ## Chia vòng
 

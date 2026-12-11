@@ -73,6 +73,28 @@ class FinalSubmissionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "102"):
             check_member_reports(self.root, {"report/team/101_An.md"})
 
+    def test_alphanumeric_student_ids_work_for_roster_reports_and_final_additions(self):
+        from labkit.git_gate import FINAL_ADDITIONS, check_member_reports, team_members
+
+        members = (("101", "An"), ("2A202603056", "NguyenVietQuang"))
+        table = "## Thành viên\n\n| MSSV | Họ và tên | Mã vai | Phần việc |\n| --- | --- | --- | --- |\n"
+        table += "".join(f"| {sid} | {name} | P1 | Script |\n" for sid, name in members)
+        (self.root / "TEAM.md").write_text(table, encoding="utf-8")
+        self.assertEqual(team_members(self.root), {sid for sid, _ in members})
+        paths = set()
+        for sid, name in members:
+            path = f"report/team/{sid}_{name}.md"
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("Report", encoding="utf-8")
+            paths.add(path)
+            self.assertIsNotNone(FINAL_ADDITIONS.fullmatch(path))
+        check_member_reports(self.root, paths)
+        with self.assertRaisesRegex(ValueError, "2A202603056"):
+            check_member_reports(self.root, {"report/team/101_An.md"})
+        self.assertIsNone(FINAL_ADDITIONS.fullmatch("report/team/2A202603056_../outside.md"))
+        self.assertIsNone(FINAL_ADDITIONS.fullmatch("report/team/2A202603056_Name With Space.md"))
+
     def test_all_available_boxes_can_lock_a_sparse_lot_on_hold(self):
         ket, data = self.root / "ket-qua", self.root / "data"
         ket.mkdir()

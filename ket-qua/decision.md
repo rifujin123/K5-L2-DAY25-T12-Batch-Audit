@@ -1,5 +1,7 @@
 # Quyết định cho 6 batch · Nhóm T12
 
+**Trạng thái nộp tạm.** Bảng này ghi lại đề xuất từ hồ sơ nhóm đã nhận. Cần xác nhận việc chấm trực tiếp các dòng QC và các ca nghi box dư trước khi chốt. Bộ nhãn hiện dùng lo6_fixed.json 192 box; bản thử xóa hai box 190 box còn đang đánh giá.
+
 _(Điều phối QC và chốt quyết định: `P3` · Nguyễn Trường Giang)_
 
 Seed QC: `random.seed("T12")` · lệnh: `python scripts/qc_sample.py draw data --group T12 --fixed ket-qua --out ket-qua/qc.csv` · số box: `60` (`lo1=12, lo2=11, lo3=9, lo4=11, lo5=9, lo6=8`, mỗi lô `>= 8` trong bán kính 50 m).

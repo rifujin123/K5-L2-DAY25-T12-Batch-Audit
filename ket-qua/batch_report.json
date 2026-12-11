@@ -71,10 +71,12 @@
     "type": "L-Z",
     "evidence": {
       "median_dz_car": 0.518,
+      "median_base_car": -1.23,
       "n_gz_car": 117,
       "consistent_z_car": 0.795,
       "flagged_car": true,
       "median_dz_cyclist": 0.555,
+      "median_base_cyclist": -0.89,
       "n_gz_cyclist": 56,
       "consistent_z_cyclist": 0.75,
       "flagged_cyclist": true

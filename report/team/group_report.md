@@ -1,11 +1,13 @@
 # Báo cáo nhóm Day 25 · Nhóm T12
 
+**Bản nộp tạm ngày 11/12/2026.** Số liệu dưới đây được tái lập từ code và hồ sơ nhóm. Các đề xuất Release và kết quả chấm QC đang chờ nhóm xác nhận quan sát trực tiếp. Báo cáo cá nhân P2/P3 và đối chiếu sau phản biện còn cần bổ sung.
+
 - **Thành viên:** Nguyễn Viết Quang (`P1`), Lê Tuấn Khôi (`P2`), Nguyễn Trường Giang (`P3`)
-- **Ngân sách mở box:** `36 / 40` lượt (`6` lượt/lô: 4 Vòng 2 + 2 Vòng 3; mỗi thành viên `12` lượt; dư `4` lượt dự phòng) — xem [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv).
+- **Ngân sách theo nhật ký đã nhận:** `36 / 40` lượt (`6` lượt/lô: 4 Vòng 2 + 2 Vòng 3; mỗi thành viên `12` lượt; dư `4` lượt dự phòng) — xem [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv).
 
 ## 1. Tóm tắt kết quả 6 lô
 
-| Lô | Chẩn đoán | Phạm vi | Phép sửa đã áp dụng | Tệp cuối | QC (`seed="T12"`) | Quyết định |
+| Lô | Chẩn đoán | Phạm vi | Phép sửa đã áp dụng | Tệp cuối | QC ghi trong CSV (`seed="T12"`) | Đề xuất hiện có |
 | --- | --- | --- | --- | --- | --- | --- |
 | `lo1` | `L-XY` | Toàn lô (`220` box) | `--dx -0.40 --dy 0.35` (`P2` sửa, `P3` xác minh) | `lo1_fixed.json` | 12 box · 0 lỗi chính/nặng | **Release** |
 | `lo2` | `L-NONE` | — | Giữ nguyên (`P2` soi, `P3` xác minh) | *(bản gốc)* | 11 box · 0 lỗi chính/nặng | **Release** |
@@ -20,3 +22,19 @@
 - Script & báo cáo trước/sau sửa (`P1`): [src/batch_checks.py](../../src/batch_checks.py), [ket-qua/batch_report.json](../../ket-qua/batch_report.json), [ket-qua/batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json), [ket-qua/script_note.md](../../ket-qua/script_note.md)
 - Nhật ký mở box, sửa lô, T1 & lỗi model (`P2`): [ket-qua/prelabel_report.md](../../ket-qua/prelabel_report.md), [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv), [ket-qua/fix_log.csv](../../ket-qua/fix_log.csv), [ket-qua/model_defect_report.md](../../ket-qua/model_defect_report.md), [ket-qua/tickets/TK-1.md](../../ket-qua/tickets/TK-1.md)–[TK-4.md](../../ket-qua/tickets/TK-4.md)
 - QC & quyết định (`P3`): [ket-qua/qc.csv](../../ket-qua/qc.csv), [ket-qua/decision.md](../../ket-qua/decision.md), [ket-qua/diagnosis.json](../../ket-qua/diagnosis.json)
+
+
+## 3. Kết quả rà soát phục vụ nộp tạm
+
+- Đã chạy lại trên đủ sáu lô. Báo cáo trước sửa và flags khớp hồ sơ nhóm, có 516 dòng cờ và bốn cảnh báo cấp lô. Sau sửa còn 395 dòng cờ, không còn rule cấp lô kích hoạt.
+- Báo cáo kiểm import CVAT từ máy Quang đối chiếu task 8/9/10/11 với JSON của lo1/lo3/lo4/lo6. Đủ 220/183/170/192 box, khớp frame và hình học.
+- Phép chiếu camera cần dùng đúng hệ tọa độ với hiệu chuẩn. Ảnh camera lệch cần được đối chiếu với point cloud và phép chiếu trước khi thay tọa độ cả lô. Nguyên nhân của lớp hiển thị camera trong CVAT còn cần kiểm tra.
+- Có 19 box dưới năm điểm LiDAR trên bốn lô fixed trong bán kính 50 m. Đây là các trường hợp cần xem thêm, nhất là vật bị che.
+- Đã thử xóa pp_id 818 và 828 của lo6/s04f47 thành bản local 190 box. Vùng box 828 trên cam03 có xe trắng nên chưa đủ bằng chứng xác nhận xóa. **Bản nộp tạm sử dụng lo6_fixed.json 192 box** đang khớp bộ QC hiện có.
+
+## 4. Việc còn thiếu trước khi chốt
+
+- Thành viên xác nhận trực tiếp các lượt audit và QC mang mã vai của mình. Mức 36/40 và 60 dòng QC ở trên là số trong CSV đã nhận. Cần ghi bổ sung lượt thực tế nếu có.
+- Code cấp lô dùng một số ngưỡng khác audit plan. Cần đối chiếu H1–H4, làm rõ điều chỉnh và ghi thời điểm/lý do ở mục thay đổi của kế hoạch.
+- Chốt các trường hợp nghi box dư, cập nhật nhãn và chấm lại QC nếu đổi hình học file cuối.
+- P2/P3 hoàn thiện báo cáo cá nhân. Từng người bổ sung phần trải nghiệm và phản biện thực tế trước đợt nộp cuối.

@@ -130,6 +130,9 @@ def batch_rule_base(lot, ctx):
         sign = 1 if med >= 0 else -1
         consistent = sum(1 for d in diffs if d * sign > 0.25) / len(diffs)
         evidence[f"median_dz_{cls.lower()}"] = med
+        evidence[f"median_base_{cls.lower()}"] = round(
+            statistics.median(base(b) for b in lot if b["label"] == cls), 3
+        )
         evidence[f"n_gz_{cls.lower()}"] = len(diffs)
         evidence[f"consistent_z_{cls.lower()}"] = round(consistent, 3)
         if abs(med) > 0.30 and consistent >= 0.70:
