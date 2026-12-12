@@ -1,10 +1,10 @@
 # Báo cáo lỗi model · Nhóm T12
 
-_(Tổng hợp: `P2` · Lê Tuấn Khôi, từ `batch_report.json`, `flags.csv`, `audit_log.csv` và `fix_log.csv`)_
+_(Tổng hợp: `P2` · Lê Tuấn Khôi, từ `batch_report.json`, `flags.csv`, `audit_log.csv` và `fix_log.csv`. Bản rà soát 12/12: số liệu có thể tái lập; nhãn lỗi cả lô/nguyên nhân là giả thuyết theo rule nhóm, chưa được đối chiếu đáp án Coach.)_
 
 ## 1. Tóm tắt
 
-Trong 6 lô pre-label PointPillars (1.092 box gốc, 1.060 box trong bán kính 50 m), nhóm phát hiện **4 lô mắc lỗi cả lô** gồm: `lo1` (`L-XY` toàn lô, đã sửa `dx = -0.40 m, dy = +0.35 m`), `lo3` (`L-YAW` ở `Cyclist`, đã sửa `dyaw = 3.14159 rad`), `lo4` (`L-SIZE` ở `Car`, đã sửa `scale = 1.1765` kèm `--keep-base`), và `lo6` (`L-Z` toàn lô, đã sửa `dz = -0.45 m`). Hai lô `lo2` và `lo5` không có lỗi cả lô (`L-NONE`). Sau sửa, `batch_report_sau_sua.json` còn `0` lô bị cảnh báo (tổng cờ box giảm từ `516` xuống `395`), các lỗi còn lại chủ yếu là lỗi lẻ tự nhiên của model như box ma (`E6`) ở `score < 0.25` và thiếu/lệch nhẹ kích thước ở khoảng cách xa `30–50 m`.
+Trên 6 lô pre-label PointPillars (1.092 box gốc, 1.060 box trong bán kính 50 m), code nhóm **gắn cờ bốn lô theo rule hiện tại**: `lo1` (`L-XY`), `lo3` (`L-YAW`), `lo4` (`L-SIZE`) và `lo6` (`L-Z`). Hồ sơ ghi các phép sửa tương ứng `dx=-0.40, dy=+0.35`; `dyaw=3.14159`; `scale=1.1765` kèm `--keep-base`; và `dz=-0.45 m`. Hai lô `lo2`/`lo5` là `L-NONE` theo các rule đó, không có nghĩa mọi box đúng. Sau sửa JSON báo không còn rule batch kích hoạt, cờ box giảm `516 → 395`. Phân biệt E6 thật/giữ nhầm và lỗi lẻ tự nhiên cần quan sát; chưa thể kết luận nguyên nhân hoặc độ đúng theo Coach chỉ từ các cờ này.
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -33,27 +33,31 @@ Số liệu là `số box có ít nhất 1 cờ (E2/E3/E6) / tổng box` trên p
 | lo6 | Cyclist | 9/9 | 25/31 | 6/19 | `flags.csv` |
 | lo6 | Pedestrian | 0/0 | 2/3 | 2/2 | `flags.csv` |
 
-Nhận xét theo khoảng cách: ở các lô sạch (`lo2`, `lo5`) và các lô đã sửa, tỉ lệ cờ tăng rõ ở dải **`30–50 m`** (điểm LiDAR thưa nên tăng `E6` và sai ước lượng chiều dài `E3`); ngược lại ở `lo6` (`L-Z`) và `lo4` (`L-SIZE`), cờ phủ đều từ `< 15 m` đến `30–50 m`, khẳng định đây là lỗi hệ thống cả lô chứ không phải suy giảm theo khoảng cách.
+Nhận xét theo khoảng cách: một số class/lô có tỉ lệ cờ cao hơn ở dải **`30–50 m`**, phù hợp giả thuyết điểm LiDAR thưa làm tăng `E6`/`E3`; ở `lo6` và `lo4`, cờ có mặt ở nhiều dải khoảng cách. Đây là dấu hiệu hỗ trợ giả thuyết, không tự chứng minh lỗi hệ thống; cần so lô cùng class và xem vật thật.
 
-## 3. Nguyên nhân gốc
+## 3. Giả thuyết nguyên nhân gốc (cần Coach/quan sát độc lập xác nhận)
 
 | Batch | Nguyên nhân (nhãn / model / cảm biến / quy trình) | Bằng chứng |
 | --- | --- | --- |
-| lo1 | `quy trình` | Toàn bộ 3 class lệch ngang đồng nhất ~`(+0.40, -0.35) m`; dịch ngược làm điểm trong box tăng `30.406 -> 45.734` và `E6` giảm `18 -> 5` — dấu hiệu sai lệch offset trục khi xuất/chuyển hệ tọa độ. |
+| lo1 | `quy trình` (giả thuyết) | Thống kê 3 class và điểm trong box thay đổi sau dịch `(-0.40,+0.35)` (`30.406 -> 45.734`; `E6 18 -> 5`). Phù hợp giả thuyết offset khi xuất tọa độ, cần đối chiếu box/vật và Coach. |
 | lo2 | — (`L-NONE`) | Không có lỗi cả lô; điểm lệch ngang Car (`du = -0.408 m`) là tự che khuất LiDAR bình thường. |
-| lo3 | `quy trình` | Riêng class `Cyclist` bị đảo 180° (`8/9 = 88.9%` cặp song song ngược hướng, giảm còn `1/9` sau `dyaw = 3.14159`), trong khi `Car` đúng hướng — dấu hiệu nhầm quy ước góc yaw theo class trong khâu hậu xử lý. |
-| lo4 | `quy trình` | 135/135 `Car` bị thu nhỏ đều ~0,85 lần cả 3 chiều (`3.54 × 1.49 × 1.27 m`) trong khi đáy vẫn sát đất và `Cyclist`/`Pedestrian` bình thường — dấu hiệu áp nhầm hệ số scale cho `Car`. |
-| lo5 | `model` *(lỗi lẻ, lô `L-NONE`)* | Không có lỗi cả lô; còn 10 box `< 5` điểm và 15 box `score < 0.25` (box ma `E6` rải rác như `s02f33/p2`), đặc trưng ngưỡng lọc score thấp của PointPillars. |
-| lo6 | `quy trình` | Toàn bộ 3 class lơ lửng đồng đều ~`+0.45 m` (`Car med_dz = +0.518 m`, `Cyclist +0.555 m`, `Pedestrian +0.873 m`); hạ `--dz -0.45` đưa cả 3 class về sát mặt đất — dấu hiệu sai bù chiều cao cảm biến/mặt đất khi xuất pre-label. |
+| lo3 | `quy trình` (giả thuyết) | Riêng Cyclist có `8/9` cặp song song ngược hướng, giảm còn `1/9` sau `dyaw = 3.14159`; Car là nhóm đối chiếu theo heuristic. Cần xác nhận đầu–đuôi trên ảnh trước khi kết luận lỗi quy ước yaw. |
+| lo4 | `quy trình` (giả thuyết) | 135/135 Car ngoài Bảng 4.3 trước sửa, trung vị `3.54 × 1.49 × 1.27 m`; scale làm 87/135 vào bảng. Dữ liệu ủng hộ thử scale, nhưng cần kiểm không tràn sang vật bên cạnh và theo tham chiếu Coach. |
+| lo5 | `model` (giả thuyết lỗi lẻ, lô `L-NONE`) | Có 10 box `< 5` điểm, 15 box `score < 0.25`; các ngưỡng này chỉ khoanh vùng nghi vấn. Ví dụ `s02f33/p2` cần xem camera/point cloud trước khi gọi box ma hay kết luận lỗi model. |
+| lo6 | `quy trình` (giả thuyết) | Trước sửa Car `med_dz=+0.518 m`, Cyclist `+0.555 m`, Pedestrian `+0.873 m`; sau hạ `0.45 m` số đo Car/Cyclist cải thiện. Cần xem side view độc lập và kiểm mặt đỡ trước khi kết luận nguyên nhân. |
 
-## 4. So với Day 24
+## 4. So với Day 24 của Quang
 
-- **Điểm yếu ở Day 24 lặp lại ở đây:**
-  1. **Box ma (`E6`) và vật ở xa `30–50 m`:** Ở Day 24, nhóm hay gặp khó khi phân biệt cụm điểm thưa ở xa với vật thật bị che; ở Day 25, PointPillars tiếp tục sinh nhiều box có `score < 0.25` và `< 5` điểm ở dải `15–50 m` (như `lo5`, `lo6`, `lo1`).
-  2. **Ước lượng hướng `Cyclist` (`E1`) và kích thước `Car` bị che (`E3`):** Ở Day 24, người gán dễ xoay ngược `Cyclist` nếu chỉ nhìn LiDAR mà quên xem ảnh camera, và dễ vẽ thiếu chiều dài `Car` khi chỉ thấy một mặt xe. Model PointPillars cũng thể hiện đúng hai điểm yếu này (tỉ lệ `Car` ngoài Bảng 4.3 tự nhiên ở các lô sạch vẫn khoảng `31%–49%` do dự đoán hơi ngắn ở xe bị che).
-- **Khác biệt:** Lỗi người gán ở Day 24 mang tính ngẫu nhiên từng box, còn ở Day 25 xuất hiện 4 lỗi đồng loạt trên cả class/cả lô (`lo1`, `lo3`, `lo4`, `lo6`) làm hỏng hàng trăm box cùng lúc nhưng sửa rất nhanh bằng một phép biến đổi chung.
+Nguồn đối chiếu: `lab24/K5-L2-DAY24-T12-CuboidChain/ket-qua/member_report_v0.md` và `member_report_v1.md` (thống kê lỗi tác giả L1 của `quangts2531`), cùng `gold_report.md`.
 
-## 5. Chưa xem
+| Điểm yếu đã có số ở Day 24 | Bằng chứng Day 24 của Quang | Liên hệ với Day 25 và cách kiểm soát |
+| --- | --- | --- |
+| Gán thuộc tính che khuất (`E8`) chưa ổn định | Vòng 1 có `11/24` lỗi tác giả là `E8` (45,8%); mục tiêu vòng 2 là rà ảnh theo `DX-02`. Vòng 2 giảm còn `2/80` lỗi tổng, tương đương `0,25` lỗi/10 box so với `2,93` ở vòng 1 (`member_report_v0/v1.md`). | Day 25 các rule thống kê box không xác nhận được vật bị che hoặc box ma. `E6` có 50 cờ trước, 30 sau; phải kiểm ảnh và point cloud trước khi xóa, đặc biệt hai box lo6/s04f47/p14,p17. Không suy từ ít điểm ra box ma. |
+| Sai cao độ đáy (`E2`) cần kiểm bằng view cạnh và cổng QC | Day 24 Quang có `7/24` lỗi tác giả là `E2`; ở vòng 2 còn 2 lỗi tác giả tổng trên 80 box và báo cáo nhóm ghi 0 lỗi đáy vượt ngưỡng 0,30 m (`member_report_v0/v1.md`). | Day 25 `lo6` có Car `med_dz=+0,518 m`, Cyclist `+0,555 m`, sau `dz=-0,45 m` lần lượt `+0,068` và `+0,105 m`. Đây là cải thiện số đo; vẫn cần xác minh view cạnh trên mẫu độc lập và tính công sửa theo nhãn tham chiếu. |
+
+**Bài học áp dụng:** ở Day 24, kiểm thêm camera và cổng QC giúp giảm lỗi, nhưng Day 25 vẫn không được thay xác nhận vật thật bằng heuristic. Hai điểm yếu được đối chiếu là kinh nghiệm cá nhân Day 24 của Quang; các số liệu Day 25 là số đo script, chưa phải kết quả Coach.
+
+## 5. Chưa xem / giới hạn bằng chứng
 
 - **Box ngoài bán kính 50 m** (ví dụ `21` box `Car` ở `lo2` và `1` box ở `lo1`): nằm ngoài phạm vi chấm của bài lab nên không đưa vào script và QC.
 - **Class cỡ mẫu rất nhỏ:** `Bus` (`n = 2`), `Truck` (`n = 8`) ở `lo2` và `Pedestrian` ở `lo3`–`lo6` (`n = 5..10`) chưa đủ cỡ mẫu để khẳng định xu hướng lỗi theo khoảng cách.

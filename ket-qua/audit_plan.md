@@ -61,6 +61,11 @@ Tạm tính 0 ở T1 vì frame đối chiếu dự kiến lấy từ Day 24. Ki�
 - Sửa theo tham số đo được, ghi phạm vi và chỉ số trước/sau vào `fix_log.csv`. Giữ bản sửa khi chỉ số cải thiện và còn khớp với point cloud hoặc ảnh ở ít nhất 2 box khác. Nếu chỉ số xấu đi, hoàn tác bản thử rồi xét lại lô.
 - Dừng mở thêm khi đã đủ căn cứ cho quyết định hoặc đạt trần 40 lượt, đồng thời ghi lại điểm còn bất định.
 
-## 5. Thay đổi sau khóa (ghi giờ và lý do)
+## 5. Thay đổi/điều chỉnh tiêu chí (ghi giờ và lý do)
 
--
+### Rà soát hồ sơ trước khi khóa · 12/12/2026
+
+- **Không ghi lùi giờ hoặc xác nhận đã push trước hạn từ timestamp commit.** Git lưu commit `35602f4` lúc 12:29:18 ngày 11/12/2026, nhưng mốc này không chứng minh thời điểm push lên GitHub. Nhờ Coach xác nhận lịch sử push nếu tiêu chí chấm yêu cầu.
+- Khi đối chiếu `src/batch_checks.py` với H1–H4 đã đăng ký, phát hiện code dùng một số ngưỡng khác và chưa so sánh liên lô (chi tiết ở `plan.md`, mục 4 và `script_note.md`). **Chưa đổi ngưỡng trong lần rà soát này** vì cần thống nhất với P3 và tránh điều chỉnh hồi cứu để giữ bốn kết quả đã biết. Tới trước khóa, nhóm phải chọn: khôi phục đúng phép kiểm đã đăng ký rồi chạy lại; hoặc ghi nhận thay đổi tiêu chí có thời điểm/lý do và đánh giá lại sáu lô. Các con số hiện tại chỉ là kết quả theo code đã nhận.
+- **Cập nhật code trước khóa · 12/12/2026 09:41 ICT (02:41 UTC), theo yêu cầu rà rubric:** `batch_checks.py` đã bổ sung mốc trung vị liên lô, để lại evidence cả khi `L-NONE`, và áp guard nhất quán cho H1/H2/H3 để tránh cảnh báo nhầm đã biết (`lo5` Pedestrian, `lo2` Cyclist/Car). H4 giữ chỉ số đăng ký và ghi rõ chỉ số phụ 12 m/cùng phía; `lo3` chỉ bị gắn cờ theo chỉ số phụ (`8/9`), vì H4 đăng ký mới đạt `7/17=41.2%`, chưa đủ `60%` và chênh peer `18.3 pp`, dưới ngưỡng `25 pp`. Guard và chỉ số phụ là thay đổi sau kế hoạch gốc; code evidence phân biệt rõ chúng để Coach có thể chấm và nhóm không khẳng định đã đạt H4 đăng ký. Chạy lại sáu lô cho kết quả bốn ứng viên (`lo1`, `lo3`, `lo4`, `lo6`), không gắn cờ `lo2`/`lo5`; bản sau sửa không còn cờ batch. Vẫn cần đối chiếu đáp án Coach và xác nhận trên CVAT trước khi chốt.
+- Bản nộp hiện là nộp tạm trên nhánh `2A202603056`; chưa tạo tag khóa. Sau phản biện, mọi thay đổi phán quyết phải theo `verdict_revised.json` và nêu số liệu giải thích.

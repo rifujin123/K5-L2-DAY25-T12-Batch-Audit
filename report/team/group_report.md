@@ -1,6 +1,6 @@
 # Báo cáo nhóm Day 25 · Nhóm T12
 
-**Bản nộp tạm ngày 11/12/2026.** Số liệu dưới đây được tái lập từ code và hồ sơ nhóm. Các đề xuất Release và kết quả chấm QC đang chờ nhóm xác nhận quan sát trực tiếp. Báo cáo cá nhân P2/P3 và đối chiếu sau phản biện còn cần bổ sung.
+**Bản nộp tạm, rà lại theo rubric ngày 12/12/2026.** Số liệu dưới đây được tái lập từ code và hồ sơ nhóm. Các đề xuất Release và kết quả chấm QC đang chờ nhóm xác nhận quan sát trực tiếp. Báo cáo cá nhân P2/P3 và kết quả chất vấn còn cần bổ sung.
 
 - **Thành viên:** Nguyễn Viết Quang (`P1`), Lê Tuấn Khôi (`P2`), Nguyễn Trường Giang (`P3`)
 - **Ngân sách theo nhật ký đã nhận:** `36 / 40` lượt (`6` lượt/lô: 4 Vòng 2 + 2 Vòng 3; mỗi thành viên `12` lượt; dư `4` lượt dự phòng) — xem [ket-qua/audit_log.csv](../../ket-qua/audit_log.csv).
@@ -35,6 +35,15 @@
 ## 4. Việc còn thiếu trước khi chốt
 
 - Thành viên xác nhận trực tiếp các lượt audit và QC mang mã vai của mình. Mức 36/40 và 60 dòng QC ở trên là số trong CSV đã nhận. Cần ghi bổ sung lượt thực tế nếu có.
-- Code cấp lô dùng một số ngưỡng khác audit plan. Cần đối chiếu H1–H4, làm rõ điều chỉnh và ghi thời điểm/lý do ở mục thay đổi của kế hoạch.
+- Code hiện đã so liên lô và ghi rõ guard/cờ phụ; H4 đăng ký ở lo3 chưa đạt nhưng chỉ số phụ phát hiện `8/9`. Điều chỉnh có trong change log. Còn cần Coach đối chiếu mã và xác nhận box trên CVAT.
 - Chốt các trường hợp nghi box dư, cập nhật nhãn và chấm lại QC nếu đổi hình học file cuối.
 - P2/P3 hoàn thiện báo cáo cá nhân. Từng người bổ sung phần trải nghiệm và phản biện thực tế trước đợt nộp cuối.
+
+## 5. Đối chiếu với rubric sau khi nhận nhận xét
+
+- **Kế hoạch:** `audit_plan.md` có ngân sách và giả thuyết; đã thêm ghi chú đối chiếu H1–H4 và giới hạn của Git timestamp. Commit có thời gian tạo trước 15:00 không chứng minh được thời điểm push; cần Coach xác nhận nếu chấm theo push.
+- **Script/chẩn đoán:** code đã được sửa để so các lô cùng class, lưu evidence cả khi `L-NONE`, và ghi các guard/cờ phụ rõ ràng. Chạy lại cho 516→395 cờ box, bốn lô ứng viên trước và không còn cờ batch sau sửa. `lo3` chỉ đạt chỉ số yaw phụ, chưa đạt H4 đăng ký. Chưa đối chiếu đáp án Coach; không dùng “0 cảnh báo sau sửa” để tự kết luận cả sáu lô tốt.
+- **Sửa:** `fix_log.csv` ghi phạm vi, lý do, số đo trước/sau và mẫu xác minh theo hồ sơ. Chưa tính công sửa theo nhãn tham chiếu của Coach, nên chưa thể tính mức giảm công theo công thức rubric.
+- **Lỗi model:** đã bổ sung bảng class × khoảng cách × lô và bốn phiếu; đối chiếu Day 24 trong `model_defect_report.md` dùng thống kê Quang L1 (`E8 11/24`, `E2 7/24`; sau vòng 2 `2/80`). Ví dụ theo từng ticket vẫn cần Coach xác nhận khi xem lại.
+- **Quyết định/QC:** rubric yêu cầu xét lỗi cả lô còn lại và công sửa so với bản tham chiếu. QC CSV có 60 dòng, nhưng cần xác nhận việc chấm thật và kiểm các box nghi dư; phán quyết hiện là ban đầu, chưa khóa.
+- **Slide/phản biện:** PDF có 5 trang và số liệu; cần bổ sung câu trả lời sau chất vấn thực tế, lý do giữ/đổi từng quyết định, và xác nhận từng thành viên trước khi tạo tag nộp cuối.

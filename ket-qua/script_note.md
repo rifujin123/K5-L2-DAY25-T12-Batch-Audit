@@ -1,30 +1,44 @@
 # Ghi chú script · Nhóm T12
 
-_(Phụ trách script: `P1` · Nguyễn Viết Quang)_
+_(Phụ trách script: `P1` · Nguyễn Viết Quang. Rà theo rubric ngày 12/12/2026.)_
 
-1. **Quy tắc đo cả batch bắt được gì, với ngưỡng nào:**
-   - `batch_rule_base` (**`L-Z`**): đo trung vị độ lệch đáy box so với mặt đất quanh box `(z − h/2) − ctx.ground_z(box)` theo từng class (`n >= 10`), cảnh báo khi `|med_dz| > 0.30 m` **và** tối thiểu `70%` box lệch cùng chiều `> 0.25 m`. Bắt trúng **`lo6: L-Z`** (`Car med_dz=+0.518 m`, `Cyclist +0.555 m`); sau sửa `--dz -0.45` không còn cờ.
-   - `batch_rule_size` (**`L-SIZE`**): đo tỉ lệ box ngoài Bảng 4.3 (`out43_share > 0.80`) và tỉ lệ cờ `E3` vượt 15% (`e3_share > 0.30`, `n >= 10`). Bắt trúng **`lo4: L-SIZE`** (`Car out43 = 1.000`, `e3 = 0.356`, trung vị `3.54 × 1.49 × 1.27 m`); sau sửa `scale = 1.1765 --keep-base` giảm xuống `out43 = 0.356`, `e3 = 0.007`.
-   - `batch_rule_xy` (**`L-XY`**): đo độ lớn vectơ lệch ngang `|(med_dx, med_dy)|` giữa trung vị điểm trong box (`ctx.points_in`, `>= 5` điểm) và tâm box trên `Cyclist` (`n >= 10`, ngưỡng `> 0.25 m`). Bắt trúng **`lo1: L-XY`** (`Cyclist |xy| = 0.321 m`, `dx = -0.213`, `dy = +0.240`); sau sửa `--dx -0.40 --dy 0.35` hết cờ.
-   - `batch_rule_yaw` (**`L-YAW`**): ghép cặp `Cyclist`–`Car` song song cùng phía làn trong `12 m` (`n >= 8`, lệch `yaw < 30°` hoặc `> 150°`), cảnh báo khi tỉ lệ ngược hướng `> 150°` đạt `>= 70%` (kèm báo cáo `r <= 8 m`). Bắt trúng **`lo3: L-YAW`** (`8/9 = 88.9%` ngược hướng); sau sửa `--class Cyclist --dyaw 3.14159` giảm còn `1/9 = 11.1%`.
-   - Tổng kết: trước sửa cảnh báo 4 lô trong bộ dữ liệu (`lo1:L-XY`, `lo3:L-YAW`, `lo4:L-SIZE`, `lo6:L-Z`, `516` cờ box), không báo nhầm `lo2` và `lo5`. Sau sửa (`batch_report_sau_sua.json`): `0` lô có cờ, giảm xuống `395` cờ box.
+## Phạm vi và nguyên tắc
 
-2. **Cảnh báo nhầm đã thấy (batch nào, vì sao):**
-   - **Bản starter `batch_rule_base` (so với `REF_BASE` cố định):** cảnh báo nhầm **`L-Z` trên `lo1`, `lo3`, `lo4`** vì cao độ mặt đường từng cảnh khác nhau và Cyclist/Pedestrian có độ lệch tự nhiên so với mốc cố định; đổi sang đo `base(box) - ctx.ground_z(box)` khắc phục hoàn toàn.
-   - **`lo5` Pedestrian (`n = 10`):** `med_dz = +0.494 m` dễ bị cảnh báo nhầm `L-Z` nếu chỉ dùng ngưỡng trung vị, nhưng thực tế độ lệch phân tán rộng từ `-0.455 m` đến `+1.065 m` (4/10 âm, chỉ 6/10 cùng chiều `> +0.25 m`) do người đứng trên vỉa hè/bậc cao. Thêm điều kiện đồng nhất chiều `>= 70%` giúp loại bỏ cảnh báo nhầm này.
-   - **`lo2` và `lo6` Car ở chỉ số `|xy|`:** `Car` có `med_xy_mag = 0.555 m` (`lo2`) và `0.372 m` (`lo6`) dù không bị lệch ngang (`grid_best = (0, 0) 1.00x`), nguyên nhân là hiệu ứng tự che khuất LiDAR (tia chỉ quét mặt gần thân xe làm lệch tâm điểm theo trục dọc `du`). Chuyển tiêu chí kích hoạt `L-XY` sang `Cyclist` (vẫn ghi số `Car` vào `evidence`) loại hoàn toàn cảnh báo nhầm.
+`src/batch_checks.py` đo box trong bán kính ngang 50 m. Bốn rule batch so từng class của lô với các lô khác có đủ mẫu, bỏ chính lô đang xét khỏi mốc tham chiếu. Báo cáo giữ evidence cả khi `L-NONE`, để thấy số đo, số box, mốc tham chiếu và điều kiện nào chưa đủ.
 
-3. **Thứ script không bắt được và cách nhóm bù bằng cách mở box:**
-   - **Lỗi thiếu box (`E5`), sai class (`E4`), đánh dấu che khuất (`E8`)** và phân biệt **box ma (`E6`)** với vật thật bị che/ở xa có `< 5` điểm LiDAR: script không có nhãn chuẩn nên chỉ dùng `rule_points` để khoanh vùng nghi ngờ, rồi mở CVAT (point cloud + 7 ảnh camera) để xác nhận và ghi phiếu lỗi model.
-   - **Đầu–đuôi thật của `Cyclist` (`E1` / `L-YAW`)**: LiDAR đối xứng trước–sau trên xe đạp/xe máy, nên cặp `Cyclist`–`Car` chỉ là dấu hiệu thống kê; nhóm mở box xem ảnh camera ở Vòng 2 (`lo3`) và Vòng 3 để xác nhận hướng thật trước khi chốt bản sửa.
-   - **Class mẫu rất nhỏ (`Bus n=2`, `Truck n=8` ở `lo2`; `Pedestrian n=5..9` ở 4 lô)**: dưới ngưỡng thống kê của script, nhóm bù bằng lượt soi ngẫu nhiên Vòng 2/3 và mẫu QC 60 box ở T6.
+Các điều kiện bổ sung dưới đây là guard chống cảnh báo nhầm đã thấy trên dữ liệu này. Chúng được ghi rõ để Coach có thể đối chiếu; kết quả theo code không tự thay cho kiểm tra ảnh/point cloud hoặc đáp án Coach.
 
+## Bốn rule batch
 
-## Rà soát khi nộp tạm ngày 11/12/2026
+1. **`L-Z` / H1:** theo class, cần `n >= 10`, `|median_dz| > 0.30 m`, chênh ít nhất `0.20 m` so với trung vị `median_dz` của tối thiểu hai lô đối chiếu đủ mẫu. Thêm guard: ít nhất `70%` box phải lệch cùng chiều quá `0.25 m`. Trước sửa, `lo6` Car có `median_dz=+0.518 m`, peer median `+0.079 m`, chênh `+0.439 m`, consistency `0.795`; Cyclist lần lượt `+0.555`, `+0.116`, `+0.439 m`, consistency `0.750`. `lo5` Pedestrian có median `+0.494 m`, nhưng consistency `0.600`, nên không kích hoạt cả lô; cần kiểm mặt đỡ bằng view cạnh.
+2. **`L-SIZE` / H2:** theo class, cần `n >= 10`, hơn `35%` box có ít nhất một cạnh ngoài Bảng 4.3 và cao hơn peer median ít nhất `20` điểm phần trăm. Guard xác nhận ít nhất `70%` các box ngoài bảng có cùng chữ ký cạnh/phía lệch. Trước sửa, `lo4` Car: `135/135` ngoài bảng, peer median `42.6%`, chênh `57.4` điểm phần trăm; chữ ký trội là `l-,w-,h-` với mức `75.6%`. `lo2` Cyclist có `14/30` ngoài bảng nhưng chữ ký trội chỉ `57.1%`, nên là tín hiệu cần xem chứ không gắn cờ batch.
+3. **`L-XY` / H3:** theo class, cần `n >= 10` box có ít nhất 5 điểm, độ lớn vector median offset `>0.30 m`, cao hơn peer median ít nhất `0.15 m`, và tối thiểu hai lô đối chiếu đủ mẫu. `lo1` Cyclist: `0.321 m`, peer median `0.019 m`, chênh `0.302 m`; được gắn cờ. `lo2` Car đạt `0.555 m`, peer median `0.157 m`, nhưng Car-only shift được giữ thành `candidate` cần xem view trên/bên, không kết luận `L-XY` vì LiDAR tự che khuất có thể dồn điểm về phía gần. Khi một class khác cũng corroborate thì mới phát cờ batch.
+4. **`L-YAW` / H4:** chỉ số đăng ký ghép mỗi Cyclist với Car gần nhất trong `8 m`; cần `n >= 8`, tỷ lệ chênh yaw `>135°` ít nhất `60%` và cao hơn peer median ít nhất `25` điểm phần trăm. `lo3` đạt `7/17 = 41.2%`, hơn peer median `22.9%` chỉ `18.3` điểm, nên **không đạt H4 đăng ký**. Vì H4 này bỏ sót mẫu ngược hướng thấy rõ, code còn giữ chỉ số phụ đã dùng trong lần rà soát: cặp song song cùng phía trong `12 m`, ngược hướng `>150°`, ít nhất 8 cặp và tỷ lệ `>=70%`. `lo3` đạt `8/9 = 88.9%`, nên được đưa ra xem xét `L-YAW`; evidence ghi rõ cờ chỉ đến từ rule phụ và cần xác nhận đầu–đuôi trên camera. Đây là sai khác so với giả thuyết ban đầu, đã ghi vào change log; không coi nó là đạt H4 đăng ký.
 
-- P1 đã chạy lại báo cáo trước/sau trên đủ sáu lô và kiểm import CVAT. Mã script hiện tại do P3 đưa lên trong commit 35602f4; phần P1 trong phiên này là tái lập và rà soát.
-- Chưa đối chiếu đáp án Coach để xác nhận độ chính xác phát hiện cả lô. Kết quả tái lập là 516 → 395 dòng cờ và bốn → không cảnh báo cấp lô.
-- Code H1–H4 khác audit plan ở điều kiện so liên lô, ngưỡng size/XY và cách ghép cặp yaw. Mục này còn cần thống nhất với P3 và cập nhật theo kết quả kiểm tra.
-- Việc phân biệt box ma với vật thật bị che cần quan sát. Hai box pp_id 818/828 đã có bản thử xóa tại máy nhưng chưa được chấp nhận vào bộ nhãn nộp tạm.
+## Kết quả tái lập trên sáu lô
 
-- Đã bổ sung `median_base_<class>` vào evidence của rule độ cao để giữ giao diện số liệu cho công cụ cũ; báo cáo trước/sau đã được tạo lại từ code này.
+| Lô | Trước sửa: cờ batch | Sau sửa: cờ batch | Bằng chứng chính |
+| --- | --- | --- | --- |
+| lo1 | `L-XY` | `L-NONE` | Cyclist offset `0.321 → 0.024 m` |
+| lo2 | `L-NONE` | `L-NONE` | Car-only XY là candidate xem tay; class nhỏ/ngoại lệ kích thước không qua guard |
+| lo3 | `L-YAW` (rule phụ) | `L-NONE` | Cặp phụ ngược `8/9 → 1/9`; H4 đăng ký trước sửa chỉ `41.2%` |
+| lo4 | `L-SIZE` | `L-NONE` | Car ngoài bảng `135/135 → 48/135`; E3 `48 → 1` |
+| lo5 | `L-NONE` | `L-NONE` | Pedestrian có median cao nhưng phân tán, consistency `0.600` |
+| lo6 | `L-Z` | `L-NONE` | Car median dz `+0.518 → +0.068 m`; peer evidence được lưu |
+
+Lệnh tái lập đã chạy:
+
+```sh
+python src/batch_checks.py data --out ket-qua/batch_report.json --flags ket-qua/flags.csv
+python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_sua.json --flags ket-qua/flags_sau_sua.csv
+```
+
+Kết quả hiện tại: `516 → 395` dòng cờ box (E2/E3/E6); bốn cảnh báo batch trước sửa và không cảnh báo batch sau sửa. Dòng cờ không phải số box lỗi duy nhất, cũng không phải nhãn đúng/sai. Các file JSON lưu evidence theo class kể cả với `L-NONE`.
+
+## Cảnh báo nhầm và giới hạn
+
+- Guard consistency ở H1 tránh gọi `lo5` Pedestrian là lỗi cao độ cả lô chỉ từ median `+0.494 m`; view cạnh còn cần phân biệt vỉa hè/bậc cao với lỗi Z.
+- Guard cùng chữ ký ở H2 loại tín hiệu rải rác của Cyclist `lo2`; Car `lo4` có lệch cùng phía trên cả ba cạnh.
+- Car-only XY ở `lo2` chỉ là candidate vì điểm LiDAR có thể lệch tâm do tự che khuất; không tự dịch toàn bộ box theo median điểm.
+- E2/E3/E6 là rule trên box hiện có. Script không xác nhận vật thật, không tìm box bị thiếu (E5), không tự chấm class (E4), occlusion (E8), hay đầu xe Cyclist từ LiDAR. E6 ít điểm chỉ là dấu hiệu xem xét, không phải lệnh xóa.
+- Bộ này cho thấy rule bốn lô theo dữ liệu đang có, chưa chứng minh mức chính xác trên đáp án ẩn/Coach. Khi có đáp án, so từng true/false positive/negative và cập nhật các ngưỡng có change log, không chỉnh chỉ để giữ bốn kết quả.

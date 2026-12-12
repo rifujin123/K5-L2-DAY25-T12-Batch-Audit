@@ -4,66 +4,467 @@
     "flag": true,
     "type": "L-XY",
     "evidence": {
+      "median_dz_car": 0.068,
+      "median_base_car": -1.627,
+      "n_gz_car": 131,
+      "consistent_z_car": 0.229,
+      "peer_median_dz_car": 0.091,
+      "peer_delta_dz_car": 0.023,
+      "n_peer_dz_car": 5,
+      "median_dz_cyclist": 0.209,
+      "median_base_cyclist": -1.183,
+      "n_gz_cyclist": 67,
+      "consistent_z_cyclist": 0.493,
+      "peer_median_dz_cyclist": 0.116,
+      "peer_delta_dz_cyclist": 0.093,
+      "n_peer_dz_cyclist": 5,
+      "n_car": 141,
+      "out43_share_car": 0.426,
+      "peer_median_out43_car": 0.469,
+      "peer_delta_out43_car": -0.043,
+      "n_peer_out43_car": 5,
+      "e3_share_car": 0.007,
+      "med_lwh_car": [
+        4.04,
+        1.73,
+        1.49
+      ],
+      "dominant_size_signature_car": [
+        "w-"
+      ],
+      "dominant_size_signature_share_car": 0.4,
+      "n_cyclist": 69,
+      "out43_share_cyclist": 0.072,
+      "peer_median_out43_cyclist": 0.034,
+      "peer_delta_out43_cyclist": 0.038,
+      "n_peer_out43_cyclist": 5,
+      "e3_share_cyclist": 0.0,
+      "med_lwh_cyclist": [
+        1.89,
+        0.7,
+        1.75
+      ],
+      "dominant_size_signature_cyclist": [
+        "l-"
+      ],
+      "dominant_size_signature_share_cyclist": 1.0,
       "n_xy_car": 129,
       "med_dx_car": -0.263,
       "med_dy_car": -0.007,
       "med_xy_mag_car": 0.263,
+      "peer_median_xy_car": 0.157,
+      "peer_delta_xy_car": 0.106,
+      "n_peer_xy_car": 5,
       "n_xy_cyclist": 65,
       "med_dx_cyclist": -0.213,
       "med_dy_cyclist": 0.24,
       "med_xy_mag_cyclist": 0.321,
-      "flagged_cyclist": true
-    },
-    "rule": "batch_rule_xy"
+      "peer_median_xy_cyclist": 0.019,
+      "peer_delta_xy_cyclist": 0.302,
+      "n_peer_xy_cyclist": 5,
+      "candidate_cyclist": true,
+      "candidate_xy_classes": [
+        "Cyclist"
+      ],
+      "flagged_xy_classes": [
+        "Cyclist"
+      ],
+      "n_pairs_8m": 35,
+      "gt135_count_8m": 9,
+      "gt135_share_8m": 0.257,
+      "peer_median_gt135_share": 0.285,
+      "peer_delta_gt135_share": -0.028,
+      "n_parallel_same_side": 22,
+      "opp_parallel_share": 0.545,
+      "registered_h4_flag": false,
+      "supplemental_parallel_flag": false,
+      "triggered_types": [
+        "L-XY"
+      ],
+      "triggered_rules": [
+        "batch_rule_xy"
+      ]
+    }
   },
   {
     "lot": "lo2",
     "flag": false,
     "type": "L-NONE",
-    "evidence": {}
+    "evidence": {
+      "median_dz_car": 0.079,
+      "median_base_car": -1.753,
+      "n_gz_car": 55,
+      "consistent_z_car": 0.091,
+      "peer_median_dz_car": 0.091,
+      "peer_delta_dz_car": 0.012,
+      "n_peer_dz_car": 5,
+      "median_dz_cyclist": 0.116,
+      "median_base_cyclist": -1.442,
+      "n_gz_cyclist": 28,
+      "consistent_z_cyclist": 0.179,
+      "peer_median_dz_cyclist": 0.209,
+      "peer_delta_dz_cyclist": 0.093,
+      "n_peer_dz_cyclist": 5,
+      "median_dz_pedestrian": 0.169,
+      "median_base_pedestrian": -1.407,
+      "n_gz_pedestrian": 13,
+      "consistent_z_pedestrian": 0.231,
+      "peer_median_dz_pedestrian": 0.494,
+      "peer_delta_dz_pedestrian": 0.325,
+      "n_peer_dz_pedestrian": 1,
+      "n_car": 61,
+      "out43_share_car": 0.492,
+      "peer_median_out43_car": 0.426,
+      "peer_delta_out43_car": 0.066,
+      "n_peer_out43_car": 5,
+      "e3_share_car": 0.016,
+      "med_lwh_car": [
+        4.39,
+        1.83,
+        1.56
+      ],
+      "dominant_size_signature_car": [
+        "w-"
+      ],
+      "dominant_size_signature_share_car": 0.333,
+      "n_cyclist": 30,
+      "out43_share_cyclist": 0.467,
+      "peer_median_out43_cyclist": 0.034,
+      "peer_delta_out43_cyclist": 0.433,
+      "n_peer_out43_cyclist": 5,
+      "e3_share_cyclist": 0.267,
+      "med_lwh_cyclist": [
+        1.95,
+        0.78,
+        1.48
+      ],
+      "dominant_size_signature_cyclist": [
+        "h-"
+      ],
+      "dominant_size_signature_share_cyclist": 0.571,
+      "n_pedestrian": 13,
+      "out43_share_pedestrian": 0.0,
+      "peer_median_out43_pedestrian": 0.8,
+      "peer_delta_out43_pedestrian": -0.8,
+      "n_peer_out43_pedestrian": 1,
+      "e3_share_pedestrian": 0.0,
+      "med_lwh_pedestrian": [
+        0.72,
+        0.7,
+        1.67
+      ],
+      "dominant_size_signature_pedestrian": [],
+      "dominant_size_signature_share_pedestrian": 0.0,
+      "n_xy_car": 61,
+      "med_dx_car": -0.554,
+      "med_dy_car": -0.042,
+      "med_xy_mag_car": 0.555,
+      "peer_median_xy_car": 0.157,
+      "peer_delta_xy_car": 0.398,
+      "n_peer_xy_car": 5,
+      "candidate_car": true,
+      "n_xy_cyclist": 30,
+      "med_dx_cyclist": -0.09,
+      "med_dy_cyclist": 0.021,
+      "med_xy_mag_cyclist": 0.092,
+      "peer_median_xy_cyclist": 0.019,
+      "peer_delta_xy_cyclist": 0.073,
+      "n_peer_xy_cyclist": 5,
+      "n_xy_pedestrian": 12,
+      "med_dx_pedestrian": 0.006,
+      "med_dy_pedestrian": 0.014,
+      "med_xy_mag_pedestrian": 0.016,
+      "peer_median_xy_pedestrian": 0.01,
+      "peer_delta_xy_pedestrian": 0.006,
+      "n_peer_xy_pedestrian": 1,
+      "candidate_xy_classes": [
+        "Car"
+      ],
+      "flagged_xy_classes": [],
+      "review_note_xy": "Car-only centroid bias can come from LiDAR self-occlusion; inspect top/side view before an L-XY decision.",
+      "n_pairs_8m": 3,
+      "gt135_count_8m": 0,
+      "gt135_share_8m": 0.0,
+      "peer_median_gt135_share": 0.257,
+      "peer_delta_gt135_share": -0.257,
+      "n_parallel_same_side": 2,
+      "opp_parallel_share": 0.5,
+      "registered_h4_flag": false,
+      "supplemental_parallel_flag": false
+    }
   },
   {
     "lot": "lo3",
     "flag": true,
     "type": "L-YAW",
     "evidence": {
+      "median_dz_car": 0.049,
+      "median_base_car": -1.719,
+      "n_gz_car": 130,
+      "consistent_z_car": 0.131,
+      "peer_median_dz_car": 0.091,
+      "peer_delta_dz_car": 0.042,
+      "n_peer_dz_car": 5,
+      "median_dz_cyclist": 0.065,
+      "median_base_cyclist": -1.546,
+      "n_gz_cyclist": 37,
+      "consistent_z_cyclist": 0.351,
+      "peer_median_dz_cyclist": 0.209,
+      "peer_delta_dz_cyclist": 0.144,
+      "n_peer_dz_cyclist": 5,
+      "n_car": 138,
+      "out43_share_car": 0.391,
+      "peer_median_out43_car": 0.469,
+      "peer_delta_out43_car": -0.078,
+      "n_peer_out43_car": 5,
+      "e3_share_car": 0.007,
+      "med_lwh_car": [
+        4.02,
+        1.74,
+        1.5
+      ],
+      "dominant_size_signature_car": [
+        "w-"
+      ],
+      "dominant_size_signature_share_car": 0.426,
+      "n_cyclist": 38,
+      "out43_share_cyclist": 0.026,
+      "peer_median_out43_cyclist": 0.061,
+      "peer_delta_out43_cyclist": -0.035,
+      "n_peer_out43_cyclist": 5,
+      "e3_share_cyclist": 0.0,
+      "med_lwh_cyclist": [
+        1.89,
+        0.71,
+        1.74
+      ],
+      "dominant_size_signature_cyclist": [
+        "w-"
+      ],
+      "dominant_size_signature_share_cyclist": 1.0,
+      "n_xy_car": 134,
+      "med_dx_car": -0.098,
+      "med_dy_car": -0.008,
+      "med_xy_mag_car": 0.098,
+      "peer_median_xy_car": 0.263,
+      "peer_delta_xy_car": -0.165,
+      "n_peer_xy_car": 5,
+      "n_xy_cyclist": 38,
+      "med_dx_cyclist": 0.004,
+      "med_dy_cyclist": -0.003,
+      "med_xy_mag_cyclist": 0.005,
+      "peer_median_xy_cyclist": 0.042,
+      "peer_delta_xy_cyclist": -0.037,
+      "n_peer_xy_cyclist": 5,
+      "candidate_xy_classes": [],
+      "flagged_xy_classes": [],
       "n_pairs_8m": 17,
+      "gt135_count_8m": 7,
       "gt135_share_8m": 0.412,
+      "peer_median_gt135_share": 0.229,
+      "peer_delta_gt135_share": 0.183,
       "n_parallel_same_side": 9,
-      "opp_parallel_share": 0.889
-    },
-    "rule": "batch_rule_yaw"
+      "opp_parallel_share": 0.889,
+      "registered_h4_flag": false,
+      "supplemental_parallel_flag": true,
+      "review_note": "Chỉ cờ theo chỉ số song song cùng phía bổ sung; H4 đăng ký chưa đạt. Cần xem camera trước khi kết luận.",
+      "triggered_types": [
+        "L-YAW"
+      ],
+      "triggered_rules": [
+        "batch_rule_yaw"
+      ]
+    }
   },
   {
     "lot": "lo4",
     "flag": true,
     "type": "L-SIZE",
     "evidence": {
+      "median_dz_car": 0.091,
+      "median_base_car": -1.699,
+      "n_gz_car": 128,
+      "consistent_z_car": 0.234,
+      "peer_median_dz_car": 0.079,
+      "peer_delta_dz_car": 0.012,
+      "n_peer_dz_car": 5,
+      "median_dz_cyclist": 0.213,
+      "median_base_cyclist": -1.139,
+      "n_gz_cyclist": 30,
+      "consistent_z_cyclist": 0.467,
+      "peer_median_dz_cyclist": 0.116,
+      "peer_delta_dz_cyclist": 0.097,
+      "n_peer_dz_cyclist": 5,
       "n_car": 135,
       "out43_share_car": 1.0,
+      "peer_median_out43_car": 0.426,
+      "peer_delta_out43_car": 0.574,
+      "n_peer_out43_car": 5,
       "e3_share_car": 0.356,
       "med_lwh_car": [
         3.54,
         1.49,
         1.27
       ],
+      "dominant_size_signature_car": [
+        "l-",
+        "w-",
+        "h-"
+      ],
+      "dominant_size_signature_share_car": 0.756,
       "flagged_car": true,
       "n_cyclist": 30,
       "out43_share_cyclist": 0.033,
+      "peer_median_out43_cyclist": 0.061,
+      "peer_delta_out43_cyclist": -0.028,
+      "n_peer_out43_cyclist": 5,
       "e3_share_cyclist": 0.0,
       "med_lwh_cyclist": [
         1.9,
         0.68,
         1.77
+      ],
+      "dominant_size_signature_cyclist": [
+        "w-"
+      ],
+      "dominant_size_signature_share_cyclist": 1.0,
+      "n_xy_car": 126,
+      "med_dx_car": -0.099,
+      "med_dy_car": -0.122,
+      "med_xy_mag_car": 0.157,
+      "peer_median_xy_car": 0.263,
+      "peer_delta_xy_car": -0.106,
+      "n_peer_xy_car": 5,
+      "n_xy_cyclist": 30,
+      "med_dx_cyclist": -0.013,
+      "med_dy_cyclist": 0.04,
+      "med_xy_mag_cyclist": 0.042,
+      "peer_median_xy_cyclist": 0.019,
+      "peer_delta_xy_cyclist": 0.023,
+      "n_peer_xy_cyclist": 5,
+      "candidate_xy_classes": [],
+      "flagged_xy_classes": [],
+      "n_pairs_8m": 15,
+      "gt135_count_8m": 3,
+      "gt135_share_8m": 0.2,
+      "peer_median_gt135_share": 0.314,
+      "peer_delta_gt135_share": -0.114,
+      "n_parallel_same_side": 12,
+      "opp_parallel_share": 0.417,
+      "registered_h4_flag": false,
+      "supplemental_parallel_flag": false,
+      "triggered_types": [
+        "L-SIZE"
+      ],
+      "triggered_rules": [
+        "batch_rule_size"
       ]
-    },
-    "rule": "batch_rule_size"
+    }
   },
   {
     "lot": "lo5",
     "flag": false,
     "type": "L-NONE",
-    "evidence": {}
+    "evidence": {
+      "median_dz_car": 0.143,
+      "median_base_car": -1.62,
+      "n_gz_car": 114,
+      "consistent_z_car": 0.316,
+      "peer_median_dz_car": 0.079,
+      "peer_delta_dz_car": 0.064,
+      "n_peer_dz_car": 5,
+      "median_dz_cyclist": 0.026,
+      "median_base_cyclist": -1.583,
+      "n_gz_cyclist": 49,
+      "consistent_z_cyclist": 0.204,
+      "peer_median_dz_cyclist": 0.209,
+      "peer_delta_dz_cyclist": 0.183,
+      "n_peer_dz_cyclist": 5,
+      "median_dz_pedestrian": 0.494,
+      "median_base_pedestrian": -1.333,
+      "n_gz_pedestrian": 10,
+      "consistent_z_pedestrian": 0.6,
+      "peer_median_dz_pedestrian": 0.169,
+      "peer_delta_dz_pedestrian": 0.325,
+      "n_peer_dz_pedestrian": 1,
+      "n_car": 123,
+      "out43_share_car": 0.309,
+      "peer_median_out43_car": 0.469,
+      "peer_delta_out43_car": -0.16,
+      "n_peer_out43_car": 5,
+      "e3_share_car": 0.0,
+      "med_lwh_car": [
+        4.12,
+        1.74,
+        1.5
+      ],
+      "dominant_size_signature_car": [
+        "w-"
+      ],
+      "dominant_size_signature_share_car": 0.421,
+      "n_cyclist": 49,
+      "out43_share_cyclist": 0.061,
+      "peer_median_out43_cyclist": 0.034,
+      "peer_delta_out43_cyclist": 0.027,
+      "n_peer_out43_cyclist": 5,
+      "e3_share_cyclist": 0.0,
+      "med_lwh_cyclist": [
+        1.89,
+        0.7,
+        1.76
+      ],
+      "dominant_size_signature_cyclist": [
+        "w-"
+      ],
+      "dominant_size_signature_share_cyclist": 0.667,
+      "n_pedestrian": 10,
+      "out43_share_pedestrian": 0.8,
+      "peer_median_out43_pedestrian": 0.0,
+      "peer_delta_out43_pedestrian": 0.8,
+      "n_peer_out43_pedestrian": 1,
+      "e3_share_pedestrian": 0.3,
+      "med_lwh_pedestrian": [
+        0.98,
+        0.72,
+        1.76
+      ],
+      "dominant_size_signature_pedestrian": [
+        "l+"
+      ],
+      "dominant_size_signature_share_pedestrian": 1.0,
+      "n_xy_car": 113,
+      "med_dx_car": -0.041,
+      "med_dy_car": -0.008,
+      "med_xy_mag_car": 0.041,
+      "peer_median_xy_car": 0.263,
+      "peer_delta_xy_car": -0.222,
+      "n_peer_xy_car": 5,
+      "n_xy_cyclist": 49,
+      "med_dx_cyclist": 0.012,
+      "med_dy_cyclist": 0.015,
+      "med_xy_mag_cyclist": 0.019,
+      "peer_median_xy_cyclist": 0.042,
+      "peer_delta_xy_cyclist": -0.023,
+      "n_peer_xy_cyclist": 5,
+      "n_xy_pedestrian": 10,
+      "med_dx_pedestrian": -0.008,
+      "med_dy_pedestrian": -0.006,
+      "med_xy_mag_pedestrian": 0.01,
+      "peer_median_xy_pedestrian": 0.016,
+      "peer_delta_xy_pedestrian": -0.006,
+      "n_peer_xy_pedestrian": 1,
+      "candidate_xy_classes": [],
+      "flagged_xy_classes": [],
+      "n_pairs_8m": 23,
+      "gt135_count_8m": 3,
+      "gt135_share_8m": 0.13,
+      "peer_median_gt135_share": 0.314,
+      "peer_delta_gt135_share": -0.183,
+      "n_parallel_same_side": 19,
+      "opp_parallel_share": 0.368,
+      "registered_h4_flag": false,
+      "supplemental_parallel_flag": false
+    }
   },
   {
     "lot": "lo6",
@@ -74,13 +475,84 @@
       "median_base_car": -1.23,
       "n_gz_car": 117,
       "consistent_z_car": 0.795,
+      "peer_median_dz_car": 0.079,
+      "peer_delta_dz_car": 0.439,
+      "n_peer_dz_car": 5,
       "flagged_car": true,
       "median_dz_cyclist": 0.555,
       "median_base_cyclist": -0.89,
       "n_gz_cyclist": 56,
       "consistent_z_cyclist": 0.75,
-      "flagged_cyclist": true
-    },
-    "rule": "batch_rule_base"
+      "peer_median_dz_cyclist": 0.116,
+      "peer_delta_dz_cyclist": 0.439,
+      "n_peer_dz_cyclist": 5,
+      "flagged_cyclist": true,
+      "n_car": 128,
+      "out43_share_car": 0.469,
+      "peer_median_out43_car": 0.426,
+      "peer_delta_out43_car": 0.043,
+      "n_peer_out43_car": 5,
+      "e3_share_car": 0.0,
+      "med_lwh_car": [
+        3.99,
+        1.72,
+        1.5
+      ],
+      "dominant_size_signature_car": [
+        "l-",
+        "w-"
+      ],
+      "dominant_size_signature_share_car": 0.35,
+      "n_cyclist": 59,
+      "out43_share_cyclist": 0.034,
+      "peer_median_out43_cyclist": 0.061,
+      "peer_delta_out43_cyclist": -0.027,
+      "n_peer_out43_cyclist": 5,
+      "e3_share_cyclist": 0.0,
+      "med_lwh_cyclist": [
+        1.87,
+        0.66,
+        1.75
+      ],
+      "dominant_size_signature_cyclist": [
+        "l-"
+      ],
+      "dominant_size_signature_share_cyclist": 1.0,
+      "n_xy_car": 120,
+      "med_dx_car": -0.349,
+      "med_dy_car": -0.128,
+      "med_xy_mag_car": 0.372,
+      "peer_median_xy_car": 0.157,
+      "peer_delta_xy_car": 0.215,
+      "n_peer_xy_car": 5,
+      "candidate_car": true,
+      "n_xy_cyclist": 59,
+      "med_dx_cyclist": 0.0,
+      "med_dy_cyclist": 0.019,
+      "med_xy_mag_cyclist": 0.019,
+      "peer_median_xy_cyclist": 0.042,
+      "peer_delta_xy_cyclist": -0.023,
+      "n_peer_xy_cyclist": 5,
+      "candidate_xy_classes": [
+        "Car"
+      ],
+      "flagged_xy_classes": [],
+      "review_note_xy": "Car-only centroid bias can come from LiDAR self-occlusion; inspect top/side view before an L-XY decision.",
+      "n_pairs_8m": 27,
+      "gt135_count_8m": 10,
+      "gt135_share_8m": 0.37,
+      "peer_median_gt135_share": 0.229,
+      "peer_delta_gt135_share": 0.142,
+      "n_parallel_same_side": 22,
+      "opp_parallel_share": 0.5,
+      "registered_h4_flag": false,
+      "supplemental_parallel_flag": false,
+      "triggered_types": [
+        "L-Z"
+      ],
+      "triggered_rules": [
+        "batch_rule_base"
+      ]
+    }
   }
 ]

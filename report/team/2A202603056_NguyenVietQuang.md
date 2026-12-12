@@ -1,7 +1,8 @@
+
 # Báo cáo cá nhân Day 25 — Nguyễn Viết Quang
 
 - MSSV 2A202603056, nhóm T12, vai P1.
-- Bản nộp tạm ngày 11/12/2026. Những phần quan sát cá nhân còn thiếu được ghi rõ để bổ sung.
+- Bản nộp tạm ngày 11/12/2026; rà soát theo rubric ngày 12/12/2026. Những phần quan sát cá nhân còn thiếu được ghi rõ để bổ sung.
 
 ## Phần việc đã thực hiện trong phiên rà soát
 
@@ -11,7 +12,7 @@ Tôi nhập nhãn fixed vào các task CVAT mới và chạy lệnh kiểm impor
 
 Có 19 box dưới năm điểm LiDAR trên bốn lô fixed trong bán kính 50 m. Tôi đã tạo bản thử xóa hai Car pp_id 818/828 ở lo6/s04f47, còn 190 box. Kiểm tra lại cho thấy vùng box 828 trên ảnh có xe trắng, nên bản thử còn cần đánh giá. Hồ sơ tạm giữ bản lo6 192 box.
 
-Bản code nộp tạm bổ sung lại số đo `median_base_<class>` vào evidence để các công cụ cũ đọc được thống kê đáy box. Bộ kiểm tra hồ sơ đã được sửa để nhận MSSV có chữ và số. Các kiểm tra liên quan đã qua.
+Bản code hiện tại đã được cải thiện để so từng class với các lô khác, lưu evidence cả khi `L-NONE`, và tách tín hiệu H4 đăng ký khỏi chỉ số yaw phụ. Chạy lại cho bốn ứng viên `lo1/lo3/lo4/lo6`, không cảnh báo `lo2/lo5`; sau sửa không còn cờ cấp lô. H4 đăng ký của `lo3` chỉ đạt `7/17 = 41,2%`, nên tín hiệu `8/9` cặp song song cùng phía được ghi riêng và cần camera xác nhận. Bộ kiểm tra hồ sơ cũng đã được sửa để nhận MSSV chữ-số; checkpoint script qua.
 
 ## Nhận xét theo các chặng
 
@@ -26,9 +27,15 @@ Bản code nộp tạm bổ sung lại số đo `median_base_<class>` vào evide
 
 ## Điều còn thiếu và nhận xét thay đổi
 
-Tôi cần phân biệt số liệu tái lập, nhật ký đã nhận và việc trực tiếp mở box. Chưa xác nhận đủ 23 mẫu QC được giao lo1/lo2 trong phiên này. Code hiện khác ngưỡng audit plan và còn thiếu phép so liên lô theo giả thuyết gốc.
+Tôi cần phân biệt số liệu tái lập, nhật ký đã nhận và việc trực tiếp mở box. Chưa xác nhận đủ 23 mẫu QC được giao lo1/lo2 trong phiên này. Code đã thêm phép so liên lô và guard, nhưng vẫn có điều chỉnh so với tiêu chí gốc; các điều chỉnh được ghi ở `ket-qua/audit_plan.md` và `ket-qua/script_note.md`. Còn cần Coach đối chiếu đúng/sai của bốn cờ và cần xác nhận thủ công box.
 
 Sau khi thử xóa box ít điểm, tôi thấy cần đối chiếu vật thật và che khuất trước khi chấp nhận bản sửa. Số điểm thấp hoặc score thấp cần được xem cùng camera/point cloud. Phần tự đối chiếu đáp án và phản biện sẽ bổ sung khi có thông tin từ Coach.
+
+## Đối chiếu với Day 24 của tôi
+
+Trong báo cáo T12 Day 24 (`lab24/K5-L2-DAY24-T12-CuboidChain/ket-qua/member_report_v0.md`, `member_report_v1.md`), phần L1 của tôi có `24` lỗi trên `82` box ở vòng 1; `11/24` là lỗi thuộc tính che khuất `E8`, `7/24` là `E2`. Sau vòng 2 còn `2` lỗi trên `80` box, tức `0,25` lỗi/10 box so với `2,93` ở vòng 1. Bài học áp dụng cho Day 25 là phải dùng camera để phân biệt vật bị che với box ma, và kiểm đáy bằng view cạnh sau khi sửa cao độ.
+
+Liên hệ Day 25: `lo6` có `Car med_dz +0,518 m` và `Cyclist +0,555 m`, sau dịch `dz=-0,45 m` còn `+0,068 m` và `+0,105 m`; số liệu này ủng hộ phép sửa nhưng chưa thay cho xác nhận mẫu. Tương tự, 30 cờ E6 sau sửa là các trường hợp cần xem, không đồng nghĩa 30 box ma. Tôi chưa hoàn tất phần quan sát độc lập và chưa có kết quả chất vấn của Coach; không ghi những việc đó như đã làm.
 
 ## Ba câu exit ticket
 

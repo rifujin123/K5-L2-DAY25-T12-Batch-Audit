@@ -1,6 +1,6 @@
 # Quyết định cho 6 batch · Nhóm T12
 
-**Trạng thái nộp tạm.** Bảng này ghi lại đề xuất từ hồ sơ nhóm đã nhận. Cần xác nhận việc chấm trực tiếp các dòng QC và các ca nghi box dư trước khi chốt. Bộ nhãn hiện dùng lo6_fixed.json 192 box; bản thử xóa hai box 190 box còn đang đánh giá.
+**Trạng thái nộp tạm, chưa khóa.** Các phán quyết dưới đây là phán quyết ban đầu theo hồ sơ nhận được; chúng chưa phải kết luận sau khi đối chiếu độc lập vật thật. Bản lo6 192 box vẫn là bản đang xét; bản thử xóa hai box còn chờ xác minh.
 
 _(Điều phối QC và chốt quyết định: `P3` · Nguyễn Trường Giang)_
 
@@ -15,4 +15,4 @@ Seed QC: `random.seed("T12")` · lệnh: `python scripts/qc_sample.py draw data 
 | lo5 | **Release** | `L-NONE` | 0 | 0 | — | Không có lỗi cả lô (`Car med_dz=+0.143 m`, `Cyclist +0.026 m`; Ped `n=10` phân tán `-0.455..+1.065 m` do địa hình/vỉa hè); box ma lẻ ghi vào `TK-4`; QC 9 box: 0 lỗi chính/nặng. |
 | lo6 | **Release** | `L-Z` | 0 | 0 | `quy trình` | Đã sửa `lo6_fixed.json` (`--dz -0.45`); `Car med_dz +0.518 -> +0.068 m` (`E2: 80 -> 35`), `Cyclist +0.555 -> +0.105 m`, điểm trong box `45.884`; QC 8 box: 0 lỗi chính/nặng. |
 
-Luật quyết định nhóm dùng: Giữ đúng luật trong `README.md` và `scripts/qc_sample.py` — xét trên tệp cuối sau khi sửa (`final_file`): chọn **Release** khi `batch_report_sau_sua.json` không còn cờ lỗi cả lô và mẫu QC không lặp cùng một mã lỗi `chinh`/`nang` quá 30%; chọn **Hold** khi thiếu mẫu (< 8 box) hoặc bằng chứng mơ hồ; chọn **Rework** khi vẫn còn lỗi cả lô sau sửa. Phân công chấm QC: `P1` chấm `lo1`–`lo2`, `P2` chấm `lo3`–`lo4`, `P3` chấm `lo5`–`lo6`.
+**Tiêu chí chấm theo RUBRIC.md:** trên tệp cuối, lô “còn hỏng” nếu vẫn có lỗi cả lô cùng class và lệch rõ so với các lô cùng model, hoặc công sửa vượt 1,2 lần lô gốc. Khi còn hỏng, Release = −1,5; Hold = +0,75; Rework = +1,5. Khi tốt, Release = +1,5; Hold = +0,75; Rework = 0. Vì vậy, “không còn cờ theo rule hiện tại” và “QC không lặp lỗi chính/nặng” chưa tự chứng minh lô tốt: cần đối chiếu liên lô, xác nhận QC trực tiếp, và tính công sửa theo nhãn tham chiếu. Bốn phép sửa đang có số trước/sau nhưng chưa có phép tính công sửa theo nhãn Coach; các đề xuất Release vẫn cần xác nhận. Hold/Rework phải ghi `root_cause` đúng nếu là phán quyết cuối. Phân công chấm QC theo hồ sơ: `P1` chấm `lo1`–`lo2`, `P2` chấm `lo3`–`lo4`, `P3` chấm `lo5`–`lo6`; cần xác nhận lượt quan sát thực tế của từng người.
